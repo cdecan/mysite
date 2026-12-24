@@ -1,0 +1,69 @@
+:root {
+  --bg: #f7f8fa;
+  --card: #fff;
+  --text: #17202a;
+  --muted: #5b6673;
+  --line: #e2e6ea;
+  --accent: #176b7a;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1317;
+    --card: #181e24;
+    --text: #e8edf2;
+    --muted: #9ba7b4;
+    --line: #29323b;
+    --accent: #66c3d3;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { width: min(1040px, 100% - 2rem); margin: 0 auto; }
+header { padding: 4rem 0 2rem; border-bottom: 1px solid var(--line); }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); }
+header p { color: var(--muted); font-size: 1.15rem; }
+h2 { margin: 2.5rem 0 1rem; }
+.button {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+}
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.card img,
+.placeholder { width: 100%; aspect-ratio: 16 / 9; }
+.card img { object-fit: contain; background: #292929; }
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: #263849;
+  color: #fff4c9;
+  font-size: 2rem;
+  font-weight: 700;
+}
+.card-body { display: flex; flex: 1; flex-direction: column; padding: 1rem 1.25rem 1.25rem; }
+.card h3 { margin: 0; }
+.card p { flex: 1; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.tags li { padding: 0.1rem 0.6rem; border: 1px solid var(--line); border-radius: 99px; font-size: 0.8rem; }
+.links { display: flex; gap: 1.25rem; color: var(--muted); }
+.skills div { display: flex; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.skills dt { width: 6.5rem; flex-shrink: 0; font-weight: 600; }
+.skills dd { margin: 0; }
+footer { padding: 2.5rem 0; font-size: 0.9rem; }
