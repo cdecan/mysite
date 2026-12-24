@@ -4,6 +4,7 @@ const source = (repo) => ({ label: "Source code", url: `https://github.com/cdeca
 export const projects = [
   {
     title: "Dodge",
+    image: "dodge.png",
     description:
       "A browser survival game with A* pathfinding, continuous collision detection and an automated deployment pipeline.",
     tags: ["JavaScript", "Canvas", "GitHub Actions"],
@@ -81,10 +82,4 @@ export const projects = [
       },
     ],
   },
-];
-
-export const skills = [
-  ["Languages", "Java, Python, C, C#, JavaScript, SQL, Bash, Haskell, Prolog, GML"],
-  ["Web", "HTML, CSS"],
-  ["Tools", "Git, Docker"],
 ];

@@ -3,6 +3,6 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  // Must match the repository name: the site is served from /folder/
+  // Must match the repository name: the site is served from /mysite/
   base: "/mysite/",
 });
