@@ -1,17 +1,35 @@
 import { useEffect, useState } from "react";
 import { projects } from "./projects.js";
+import { applyColormindTheme } from "./theme.js";
 
 function ProjectCard({ title, image, description, tags, links }) {
+  // Clicking the picture opens the project's first link, if it has one
+  const mainLink = links[0];
+
+  const picture = image ? (
+    <img
+      src={`${import.meta.env.BASE_URL}project-images/${image}`}
+      alt={`${title} preview`}
+      loading="lazy"
+    />
+  ) : (
+    <div className="placeholder" aria-hidden="true">{title}</div>
+  );
+
   return (
     <article className="card">
-      {image ? (
-        <img
-          src={`${import.meta.env.BASE_URL}project-images/${image}`}
-          alt={`${title} preview`}
-          loading="lazy"
-        />
+      {mainLink ? (
+        <a
+          className="picture"
+          href={mainLink.url}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${title}: ${mainLink.label}`}
+        >
+          {picture}
+        </a>
       ) : (
-        <div className="placeholder" aria-hidden="true">{title}</div>
+        <div className="picture">{picture}</div>
       )}
       <div className="card-body">
         <h3>{title}</h3>
@@ -70,12 +88,36 @@ function TopBar() {
 }
 
 export default function App() {
+  const [loading, setLoading] = useState(true);
+
+  // A new color scheme on every page load
+  useEffect(() => {
+    const controller = new AbortController();
+    // Don't keep visitors waiting if Colormind is slow
+    const timeout = setTimeout(() => controller.abort(), 4000);
+
+    applyColormindTheme(controller.signal)
+      .catch((error) => console.warn("Using default colors:", error))
+      .finally(() => {
+        clearTimeout(timeout);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="loading" role="status">
+        <div className="spinner" aria-hidden="true" />
+        Loading…
+      </div>
+    );
+  }
+
   return (
     <>
       <TopBar />
 
       <main className="wrap">
-        <p className="intro">Software projects: games, desktop and web applications, and machine learning.</p>
         <h2>Projects</h2>
         <div className="grid">
           {projects.map((project) => <ProjectCard key={project.title} {...project} />)}
